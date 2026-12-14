@@ -1,0 +1,4 @@
+# client topic qos [extra]
+ALLOW device factory/# 1 pub
+ALLOW anonymous +/status 0
+DENY guest factory/line1/# 0

@@ -1,0 +1,3 @@
+factory/line1/temp
+factory/line2/temp
+factory/line1/config
