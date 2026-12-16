@@ -121,7 +121,7 @@ def audit_text(text: str, inventory: list[str] | None = None, source: str = "acl
             continue
         if "#" in topic and re.search(r"\b(pub|publish|write)\b", extra, re.I):
             add("TB001", lineno, f"topic={topic} | {extra or 'publish'}")
-        if "+" in topic and topic.count("/") <= 1:
+        if topic.startswith("+"):
             add("TB002", lineno, f"topic={topic}")
         if client.lower() in {"anonymous", "any", "*", "guest"}:
             add("TB003", lineno, f"client={client} topic={topic}")
