@@ -6,10 +6,26 @@ MQTT topic ACL blast-radius verifier。零依赖 Python 3.10+；text/json 双出
 
 ```bash
 cd topicblast
-python -m pip install -e .
+python -m pip install "topicblast @ git+https://github.com/xuange-hu/topicblast@v1"
 python -m topicblast --acl config/example.acl --inventory config/topics.txt
 python -m topicblast --acl config/example.acl --format json
 python -m topicblast --acl config/example.acl --fail-on critical
+```
+
+第一条命令输出：
+
+```text
+topicblast report
+  rules       : 3
+  blast radius: 3/3
+  findings    : 3
+  [critical] TB001 example.acl:2 write wildcard
+             evidence: topic=factory/# | pub
+  [high    ] TB002 example.acl:3 broad subscribe wildcard
+             evidence: topic=+/status
+  [high    ] TB003 example.acl:3 anonymous client allowed
+             evidence: client=anonymous topic=+/status
+  note: blast radius is measured only against the supplied topic inventory
 ```
 
 ## 设计要点
