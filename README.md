@@ -1,5 +1,8 @@
 # topicblast
 
+
+[![ci](https://github.com/xuange-hu/topicblast/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/xuange-hu/topicblast/actions/workflows/ci.yml) [![v1](https://img.shields.io/badge/tag-v1-blue)](https://github.com/xuange-hu/topicblast/releases/tag/v1)
+
 MQTT topic ACL blast-radius verifier。零依赖 Python 3.10+；text/json 双出口共用同一份 Report；每条结论带可复核证据。
 
 ## 三步跑通
